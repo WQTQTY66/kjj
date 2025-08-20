@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Rater - تقييم أسماء النطاقات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Domain Rater</h1>
+            <p>قم بتقييم أسماء النطاقات الخاصة بك بسهولة وسرعة</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="rating-section">
+            <div class="input-group">
+                <input type="text" id="domainInput" placeholder="أدخل اسم النطاق هنا (مثال: example.com)">
+                <button id="rateBtn">تقييم النطاق</button>
+            </div>
+        </section>
+
+        <section class="results-section hidden" id="resultsSection">
+            <h2>نتيجة التقييم</h2>
+            <div class="result-card">
+                <div class="domain-name" id="domainName"></div>
+                <div class="score" id="domainScore"></div>
+                <div class="score-bar">
+                    <div class="score-fill" id="scoreFill"></div>
+                </div>
+                
+                <div class="details">
+                    <h3>تفاصيل التقييم</h3>
+                    <div class="detail-item">
+                        <span>الطول</span>
+                        <span id="lengthScore"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>سهولة النطق</span>
+                        <span id="pronunciationScore"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>قابلية للتذكر</span>
+                        <span id="memorabilityScore"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>التجارية</span>
+                        <span id="commercialScore"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>الإمكانيات التقنية</span>
+                        <span id="technicalScore"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>آخر التقييمات</h2>
+            <div class="history-list" id="historyList">
+                <!-- سيتم إضافة التقييمات السابقة هنا عبر الجافاسكريبت -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Domain Rater. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    direction: rtl;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+header {
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.rating-section {
+    background: white;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .input-group {
+        flex-direction: row;
+    }
+}
+
+#domainInput {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+#domainInput:focus {
+    border-color: #6e8efb;
+    outline: none;
+}
+
+#rateBtn {
+    padding: 1rem 2rem;
+    background: #6e8efb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: inherit;
+}
+
+#rateBtn:hover {
+    background: #5a7de0;
+}
+
+.results-section {
+    background: white;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.domain-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #6e8efb;
+    margin-bottom: 1rem;
+}
+
+.score-bar {
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 1rem 0 2rem;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a777e3, #6e8efb);
+    border-radius: 10px;
+    width: 0;
+    transition: width 1s ease-in-out;
+}
+
+.details {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.details h3 {
+    margin-bottom: 1rem;
+    color: #555;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.history-section {
+    background: white;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.history-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .history-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .history-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.history-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    border-left: 4px solid #6e8efb;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const domainInput = document.getElementById('domainInput');
+    const rateBtn = document.getElementById('rateBtn');
+    const resultsSection = document.getElementById('resultsSection');
+    const domainName = document.getElementById('domainName');
+    const domainScore = document.getElementById('domainScore');
+    const scoreFill = document.getElementById('scoreFill');
+    const lengthScore = document.getElementById('lengthScore');
+    const pronunciationScore = document.getElementById('pronunciationScore');
+    const memorabilityScore = document.getElementById('memorabilityScore');
+    const commercialScore = document.getElementById('commercialScore');
+    const technicalScore = document.getElementById('technicalScore');
+    const historyList = document.getElementById('historyList');
+    
+    let ratingHistory = JSON.parse(localStorage.getItem('domainRatingHistory')) || [];
+    
+    // عرض السجل إذا كان موجودًا
+    renderHistory();
+    
+    rateBtn.addEventListener('click', function() {
+        const domain = domainInput.value.trim();
+        
+        if (!domain) {
+            alert('يرجى إدخال اسم نطاق لتقييمه');
+            return;
+        }
+        
+        // تقييم النطاق
+        const ratingResult = rateDomain(domain);
+        
+        // عرض النتائج
+        showResults(domain, ratingResult);
+        
+        // إضافة إلى السجل
+        addToHistory(domain, ratingResult);
+    });
+    
+    function rateDomain(domain) {
+        // محاكاة خوارزمية التقييم
+        // في التطبيق الحقيقي، يمكنك إضافة معايير أكثر تعقيدًا
+        
+        const length = rateLength(domain);
+        const pronunciation = ratePronunciation(domain);
+        const memorability = rateMemorability(domain);
+        const commercial = rateCommercial(domain);
+        const technical = rateTechnical(domain);
+        
+        // حساب النتيجة الإجمالية (متوسط المرجح)
+        const totalScore = Math.round(
+            (length * 0.2) + 
+            (pronunciation * 0.2) + 
+            (memorability * 0.25) + 
+            (commercial * 0.2) + 
+            (technical * 0.15)
+        );
+        
+        return {
+            total: totalScore,
+            length: length,
+            pronunciation: pronunciation,
+            memorability: memorability,
+            commercial: commercial,
+            technical: technical
+        };
+    }
+    
+    function rateLength(domain) {
+        // تقييم طول النطاق (كلما كان أقصر كلما كان أفضل)
+        const length = domain.length;
+        
+        if (length <= 5) return 95;
+        if (length <= 8) return 85;
+        if (length <= 12) return 70;
+        if (length <= 15) return 50;
+        return 30;
+    }
+    
+    function ratePronunciation(domain) {
+        // تقييم سهولة النطق (بناءً على وجود حروف علة ونمط)
+        const vowelCount = (domain.match(/[aeiou]/gi) || []).length;
+        const consonantCount = domain.length - vowelCount;
+        
+        if (vowelCount === 0) return 40;
+        const ratio = vowelCount / consonantCount;
+        
+        if (ratio > 0.4) return 90;
+        if (ratio > 0.3) return 80;
+        if (ratio > 0.2) return 65;
+        return 50;
+    }
+    
+    function rateMemorability(domain) {
+        // تقييم القابلية للتذكر (بناءً على البساطة والنمط)
+        const hasNumbers = /\d/.test(domain);
+        const hasHyphens = /-/.test(domain);
+        
+        if (hasNumbers && hasHyphens) return 40;
+        if (hasNumbers) return 60;
+        if (hasHyphens) return 70;
+        return 85;
+    }
+    
+    function rateCommercial(domain) {
+        // تقييم الجوانب التجارية (بناءً على كلمات مفتاحية وغيرها)
+        const keywords = ['shop', 'store', 'online', 'tech', 'app', 'market', 'buy', 'deal'];
+        let score = 50;
+        
+        keywords.forEach(keyword => {
+            if (domain.includes(keyword)) {
+                score += 10;
+            }
+        });
+        
+        return Math.min(score, 95);
+    }
+    
+    function rateTechnical(domain) {
+        // تقييم الجوانب التقنية (بناءً على الامتداد وغيرها)
+        const tld = domain.split('.').pop();
+        const premiumTlds = ['com', 'net', 'org', 'io', 'ai', 'co'];
+        
+        if (premiumTlds.includes(tld)) return 85;
+        return 65;
+    }
+    
+    function showResults(domain, result) {
+        domainName.textContent = domain;
+        domainScore.textContent = result.total + '/100';
+        scoreFill.style.width = result.total + '%';
+        
+        lengthScore.textContent = result.length + '/100';
+        pronunciationScore.textContent = result.pronunciation + '/100';
+        memorabilityScore.textContent = result.memorability + '/100';
+        commercialScore.textContent = result.commercial + '/100';
+        technicalScore.textContent = result.technical + '/100';
+        
+        resultsSection.classList.remove('hidden');
+        
+        // التمرير إلى قسم النتائج
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function addToHistory(domain, result) {
+        // إضافة التقييم إلى السجل
+        ratingHistory.unshift({
+            domain: domain,
+            score: result.total,
+            date: new Date().toLocaleDateString('ar-SA')
+        });
+        
+        // الاحتفاظ بأحدث 9 تقييمات فقط
+        if (ratingHistory.length > 9) {
+            ratingHistory.pop();
+        }
+        
+        // حفظ في localStorage
+        localStorage.setItem('domainRatingHistory', JSON.stringify(ratingHistory));
+        
+        // تحديث عرض السجل
+        renderHistory();
+    }
+    
+    function renderHistory() {
+        if (ratingHistory.length === 0) {
+            historyList.innerHTML = '<p>لا توجد تقييمات سابقة</p>';
+            return;
+        }
+        
+        historyList.innerHTML = '';
+        ratingHistory.forEach(item => {
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <h4>${item.domain}</h4>
+                <div class="history-score">${item.score}/100</div>
+                <div class="history-date">${item.date}</div>
+            `;
+            historyList.appendChild(historyItem);
+        });
+    }
+});
